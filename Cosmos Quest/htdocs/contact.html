@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Contact Us</title>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:Poppins,sans-serif}
+    body{background:#000;color:#fff}
+    .contact-section{padding:40px 0;display:flex;justify-content:center}
+    .contact-container{width:90%;max-width:450px;background:#111;padding:30px 25px;border-radius:12px;box-shadow:0 0 20px rgba(255,255,255,0.08)}
+    .contact-container h2{text-align:center;margin-bottom:25px;font-size:28px}
+    .input-group{margin-bottom:16px}
+    .input-group label{font-size:14px;margin-bottom:6px;display:block;color:#ccc}
+    .input-group input,.input-group textarea{width:100%;padding:12px;border:none;outline:none;border-radius:8px;background:#222;color:#fff;font-size:15px}
+    .input-group textarea{height:140px;resize:none}
+    .submit-btn{width:100%;background:#ff0066;border:none;padding:14px;font-size:17px;border-radius:8px;cursor:pointer;color:#fff;transition:0.2s}
+    .submit-btn[disabled]{opacity:0.6;cursor:default}
+    .submit-btn:hover:not([disabled]){background:#cc0052}
+    .status {text-align:center;margin-top:12px;font-size:14px;color:#9fd}
+  </style>
+   <!-- 🔥 FORCE HTTPS (add here) -->
+  <script>
+    if (location.protocol !== "https:") {
+      location.href = "https://" + location.hostname + location.pathname;
+    }
+  </script>
+  <!-- 🔥 END FORCE HTTPS -->
+</head>
+<body>
+
+<section class="contact-section">
+  <div class="contact-container">
+    <h2>Contact Us</h2>
+
+    <form id="contactForm">
+      <div class="input-group">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" name="name" required>
+      </div>
+
+      <div class="input-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" required>
+      </div>
+
+      <div class="input-group">
+        <label for="subject">Subject</label>
+        <input type="text" id="subject" name="subject" required>
+      </div>
+
+      <div class="input-group">
+        <label for="message">Your Message</label>
+        <textarea id="message" name="message" required></textarea>
+      </div>
+
+      <button type="submit" class="submit-btn" id="sendBtn">Send Message</button>
+      <div class="status" id="statusText" aria-live="polite"></div>
+    </form>
+
+  </div>
+</section>
+
+<script>
+  // ==== REPLACE THIS WITH YOUR NEW DEPLOYED WEB APP URL ====
+  const scriptURL = "https://script.google.com/macros/s/AKfycbxsqqxWmIbeB9aRwNRAXxRV3b8Nd-D15bHo9rNFslKN1--MWDtUGzL43Z_WMuN8VTEz/exec";
+  // =======================================================
+
+  const form = document.getElementById('contactForm');
+  const btn = document.getElementById('sendBtn');
+  const statusText = document.getElementById('statusText');
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    statusText.textContent = '';
+    btn.disabled = true;
+    btn.textContent = 'Sending...';
+
+    try {
+      const formData = new FormData(form);
+
+      // send FormData (works reliably on mobile + desktop)
+      const res = await fetch(scriptURL, { method: 'POST', body: formData });
+
+      // read response text (Apps Script returns plain text "Success" in your code)
+      const text = await res.text();
+      console.log('Fetch response status:', res.status, 'body:', text);
+
+      if (res.ok && (text.trim().toLowerCase().includes('success') || text.trim().length > 0)) {
+        statusText.style.color = '#9fd';
+        statusText.textContent = 'Message sent successfully!';
+        alert('Message Sent Successfully!');
+        form.reset();
+      } else {
+        statusText.style.color = '#f88';
+        statusText.textContent = 'Server responded but not success. See console.';
+        alert('Error: server did not return success. Check console & Apps Script logs.');
+        console.log('Non-success response:', res.status, text);
+      }
+    } catch (err) {
+      console.error('Fetch error:', err);
+      statusText.style.color = '#f88';
+      statusText.textContent = 'Network or server error. Check console or Apps Script executions.';
+      alert('Error: Something went wrong. Check console or Apps Script executions.');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Send Message';
+    }
+  });
+</script>
+
+</body>
+</html>

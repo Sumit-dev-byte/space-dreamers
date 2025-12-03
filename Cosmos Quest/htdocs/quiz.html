@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8" />
+<title>Space Quiz</title>
+<link rel="stylesheet" href="style.css" />
+<style>
+/* Quiz specific styling */
+#quizBox {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;           /* spacing between questions */
+}
+
+#quizBox p {
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+#quizBox input[type="radio"] {
+  margin-right: 10px;
+  margin-bottom: 5px;
+}
+
+#quizBox button {
+  padding: 12px 25px;
+  background: #28f;
+  border: none;
+  border-radius: 10px;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  margin-top: 15px;
+  align-self: flex-start;
+}
+
+#quizBox button:hover {
+  background: #0af;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🚀 Cosmos Quest Premium</h1>
+<nav>
+<a href="index.html">Home</a>
+<a href="missions.html">Missions</a>
+<a href="astronauts.html">Astronauts</a>
+<a href="gallery.html">Gallery</a>
+<a href="quiz.html">Quiz</a>
+<a href="contact.html">Contact</a>
+</nav>
+</header>
+
+<section style="padding:40px;">
+<h2 style="font-size:35px;margin-bottom:30px;color:#6f6;">🧪 Space Quiz</h2>
+
+<div class="card" id="quizBox">
+
+<!-- Question 1 -->
+<p>1) Which planet has the most moons?</p>
+<label><input type="radio" name="q1" value="Saturn"> Saturn</label>
+<label><input type="radio" name="q1" value="Jupiter"> Jupiter</label>
+<label><input type="radio" name="q1" value="Mars"> Mars</label>
+
+<!-- Question 2 -->
+<p>2) Which galaxy is closest to the Milky Way?</p>
+<label><input type="radio" name="q2" value="Andromeda"> Andromeda</label>
+<label><input type="radio" name="q2" value="Triangulum"> Triangulum</label>
+<label><input type="radio" name="q2" value="Whirlpool"> Whirlpool</label>
+
+<!-- Question 3 -->
+<p>3) What is the largest volcano in the solar system?</p>
+<label><input type="radio" name="q3" value="Olympus Mons"> Olympus Mons</label>
+<label><input type="radio" name="q3" value="Mauna Loa"> Mauna Loa</label>
+<label><input type="radio" name="q3" value="Mount Everest"> Mount Everest</label>
+
+<!-- Question 4 -->
+<p>4) Who was the first woman in space?</p>
+<label><input type="radio" name="q4" value="Valentina Tereshkova"> Valentina Tereshkova</label>
+<label><input type="radio" name="q4" value="Sally Ride"> Sally Ride</label>
+<label><input type="radio" name="q4" value="Kalpana Chawla"> Kalpana Chawla</label>
+
+<!-- Question 5 -->
+<p>5) How long does light from the Sun take to reach Earth?</p>
+<label><input type="radio" name="q5" value="8 minutes"> 8 minutes</label>
+<label><input type="radio" name="q5" value="12 minutes"> 12 minutes</label>
+<label><input type="radio" name="q5" value="5 minutes"> 5 minutes</label>
+
+<!-- Question 6 -->
+<p>6) Which spacecraft was the first to leave the solar system?</p>
+<label><input type="radio" name="q6" value="Voyager 1"> Voyager 1</label>
+<label><input type="radio" name="q6" value="Pioneer 10"> Pioneer 10</label>
+<label><input type="radio" name="q6" value="New Horizons"> New Horizons</label>
+
+<!-- Question 7 -->
+<p>7) Which planet rotates backwards (retrograde rotation)?</p>
+<label><input type="radio" name="q7" value="Venus"> Venus</label>
+<label><input type="radio" name="q7" value="Mercury"> Mercury</label>
+<label><input type="radio" name="q7" value="Mars"> Mars</label>
+
+<!-- Question 8 -->
+<p>8) What is the name of the first artificial satellite?</p>
+<label><input type="radio" name="q8" value="Sputnik 1"> Sputnik 1</label>
+<label><input type="radio" name="q8" value="Explorer 1"> Explorer 1</label>
+<label><input type="radio" name="q8" value="Hubble"> Hubble</label>
+
+<!-- Question 9 -->
+<p>9) Which planet has the shortest day in the solar system?</p>
+<label><input type="radio" name="q9" value="Jupiter"> Jupiter</label>
+<label><input type="radio" name="q9" value="Earth"> Earth</label>
+<label><input type="radio" name="q9" value="Saturn"> Saturn</label>
+
+<!-- Question 10 -->
+<p>10) Which is the hottest planet in our solar system?</p>
+<label><input type="radio" name="q10" value="Venus"> Venus</label>
+<label><input type="radio" name="q10" value="Mercury"> Mercury</label>
+<label><input type="radio" name="q10" value="Mars"> Mars</label>
+
+<button onclick="submitQuiz()">Submit</button>
+<p id="result" style="margin-top:15px;font-weight:bold;"></p>
+
+</div>
+</section>
+
+<script src="quiz.js"></script>
+</body>
+</html>
